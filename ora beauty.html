@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraa Beauty Studio | Sefora Diby</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon_oraa_beauty.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #0a0a0a; color: #f5f0e8; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        .bg-dark-soft { background-color: #111111; }
+        .text-gold { color: #D4AF37; }
+        .border-gold { border-color: #D4AF37; }
+
+        .btn-gradient {
+            background: linear-gradient(90deg, #D4AF37 0%, #b8962e 100%);
+            color: #0a0a0a; transition: all 0.3s ease;
+        }
+        .btn-gradient:hover { transform: scale(1.05); }
+
+        .price-card {
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a2a;
+            background-color: #111111;
+        }
+        .price-card:hover { border-color: #D4AF37; box-shadow: 0 10px 20px rgba(212,175,55,0.12); }
+
+        .hero-image {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+        }
+
+        .gold-divider {
+            width: 96px; height: 2px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+            margin: 0 auto;
+        }
+
+        /* ── NAV ── */
+        nav { background: rgba(10,10,10,0.95); border-bottom: 1px solid #1f1f1f; backdrop-filter: blur(12px); }
+
+        /* ── MENU MOBILE PLEIN ECRAN ── */
+        #mobile-menu {
+            position: fixed; inset: 0; z-index: 40;
+            background: #080808;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        #mobile-menu.open { opacity: 1; pointer-events: all; }
+
+        #mobile-menu .menu-brand {
+            position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
+            font-family: 'Montserrat', sans-serif; font-size: 11px;
+            letter-spacing: 0.4em; color: #D4AF37; font-weight: 600;
+            white-space: nowrap;
+        }
+        #mobile-menu .menu-deco {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        #mobile-menu nav-links { display: contents; }
+
+        .menu-nav-link {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 7vw, 42px);
+            font-weight: 700; color: #f5f0e8;
+            text-decoration: none;
+            padding: 14px 0; width: 100%; text-align: center;
+            position: relative;
+            opacity: 0; transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease, color 0.25s;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .menu-nav-link:last-of-type { border-bottom: none; }
+        .menu-nav-link:hover { color: #D4AF37; }
+        #mobile-menu.open .menu-nav-link { opacity: 1; transform: translateY(0); }
+        #mobile-menu.open .menu-nav-link:nth-of-type(1) { transition-delay: 0.05s; }
+        #mobile-menu.open .menu-nav-link:nth-of-type(2) { transition-delay: 0.1s; }
+        #mobile-menu.open .menu-nav-link:nth-of-type(3) { transition-delay: 0.15s; }
+        #mobile-menu.open .menu-nav-link:nth-of-type(4) { transition-delay: 0.2s; }
+
+        .menu-cta-btn {
+            margin-top: 28px;
+            padding: 14px 40px;
+            border: 1px solid #D4AF37; color: #D4AF37;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px; font-weight: 600;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            text-decoration: none;
+            opacity: 0; transform: translateY(20px);
+            transition: opacity 0.4s ease 0.28s, transform 0.4s ease 0.28s, background 0.3s, color 0.3s;
+        }
+        .menu-cta-btn:hover { background: #D4AF37; color: #0a0a0a; }
+        #mobile-menu.open .menu-cta-btn { opacity: 1; transform: translateY(0); }
+
+        /* ── HAMBURGER ── */
+        .hamburger {
+            cursor: pointer; display: flex; flex-direction: column;
+            justify-content: center; gap: 5px;
+            width: 32px; height: 32px; background: none; border: none; padding: 0;
+        }
+        .hamburger span {
+            display: block; height: 2px; background: #f5f0e8;
+            border-radius: 2px;
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.25s, width 0.35s;
+            transform-origin: center;
+        }
+        .hamburger span:nth-child(1) { width: 32px; }
+        .hamburger span:nth-child(2) { width: 22px; }
+        .hamburger span:nth-child(3) { width: 28px; }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); width: 32px; }
+        .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); width: 32px; }
+
+        /* ── LIGHTBOX ── */
+        #lightbox-overlay {
+            position: fixed; inset: 0; z-index: 9999;
+            background: rgba(0,0,0,0.95);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.35s ease; padding: 20px;
+        }
+        #lightbox-overlay.active { opacity: 1; pointer-events: all; }
+        #lightbox-container {
+            position: relative; max-width: 90vw; max-height: 90vh;
+            transform: scale(0.85);
+            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        #lightbox-overlay.active #lightbox-container { transform: scale(1); }
+        #lightbox-img {
+            display: block; max-width: 90vw; max-height: 85vh;
+            object-fit: contain; border-radius: 12px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8); border: 1px solid #2a2a2a;
+        }
+        #lightbox-caption { position: absolute; bottom: -50px; left: 0; right: 0; text-align: center; color: white; }
+        #lightbox-caption .lb-category { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #D4AF37; font-family: 'Montserrat', sans-serif; font-weight: 600; }
+        #lightbox-caption .lb-title { font-size: 18px; font-family: 'Playfair Display', serif; font-weight: 700; margin-top: 4px; }
+        #lightbox-close {
+            position: absolute; top: -48px; right: 0; width: 38px; height: 38px;
+            border-radius: 50%; background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.4);
+            color: #D4AF37; font-size: 18px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+        }
+        #lightbox-close:hover { background: #D4AF37; color: #0a0a0a; transform: rotate(90deg); }
+        #lightbox-prev, #lightbox-next {
+            position: fixed; top: 50%; transform: translateY(-50%);
+            width: 48px; height: 48px; border-radius: 50%;
+            background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.3);
+            color: #D4AF37; font-size: 16px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.2s; z-index: 10000;
+        }
+        #lightbox-prev { left: 20px; }
+        #lightbox-next { right: 20px; }
+        #lightbox-prev:hover, #lightbox-next:hover { background: #D4AF37; color: #0a0a0a; }
+        #lightbox-prev:hover { transform: translateY(-50%) translateX(-2px); }
+        #lightbox-next:hover { transform: translateY(-50%) translateX(2px); }
+        .portfolio-item { cursor: pointer; }
+        .portfolio-item .zoom-icon {
+            position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+            background: rgba(212,175,55,0.9); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0.7);
+            transition: opacity 0.3s, transform 0.3s; z-index: 10; color: #0a0a0a; font-size: 14px;
+        }
+        .portfolio-item:hover .zoom-icon { opacity: 1; transform: scale(1); }
+        #lightbox-counter {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            color: rgba(212,175,55,0.6); font-family: 'Montserrat', sans-serif;
+            font-size: 13px; letter-spacing: 0.1em; z-index: 10000;
+        }
+
+        /* ── PORTFOLIO FILTERS ── */
+        .portfolio-filter-btn { color: #888; border-color: #2a2a2a; transition: all 0.3s; }
+        .portfolio-filter-btn:hover { border-color: #D4AF37; color: #D4AF37; }
+        .portfolio-filter-btn.active {
+            background-color: #D4AF37; color: #0a0a0a; border-color: #D4AF37;
+            box-shadow: 0 4px 14px rgba(212,175,55,0.35);
+        }
+        .portfolio-item { transition: all 0.5s cubic-bezier(0.4,0,0.2,1); }
+        .portfolio-item.hidden-item { opacity: 0; transform: scale(0.8); pointer-events: none; position: absolute; }
+        .group:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 100%);
+            transition: opacity 0.3s;
+        }
+
+        /* ── REVEAL ── */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ── FAQ ── */
+        .faq-item { border-color: #2a2a2a !important; background-color: #111111; }
+        .faq-question { color: #f5f0e8; }
+        .faq-question:hover { background-color: #1a1a1a !important; }
+        .faq-answer { color: #aaa; }
+
+        /* ── FORM ── */
+        input, select, textarea {
+            background-color: #111111 !important;
+            border-color: #2a2a2a !important;
+            color: #f5f0e8 !important;
+        }
+        input:focus, select:focus, textarea:focus { border-color: #D4AF37 !important; outline: none; }
+        input::placeholder, textarea::placeholder { color: #555 !important; }
+        select option { background-color: #111111; color: #f5f0e8; }
+        label { color: #ccc; }
+
+        /* ── FOOTER ── */
+        footer { background-color: #050505 !important; border-top: 1px solid #1f1f1f; }
+
+        /* ── WHATSAPP ── */
+        .whatsapp-btn {
+            background-color: #25D366; color: #fff;
+            width: 56px; height: 56px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .whatsapp-btn:hover { background-color: #1ebe5d; transform: scale(1.1); }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce { animation: bounce 2s infinite; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+
+        /* ── GRILLE TARIFAIRE MOBILE ── */
+        .tarif-table-mobile { display: none; }
+        .tarif-grid-desktop { display: grid; }
+
+        @media (max-width: 767px) {
+            .tarif-table-mobile { display: block; }
+            .tarif-grid-desktop { display: none; }
+        }
+
+        .tarif-table-mobile table { width: 100%; border-collapse: collapse; }
+        .tarif-table-mobile tr {
+            border-bottom: 1px solid #1f1f1f;
+            transition: background 0.2s;
+        }
+        .tarif-table-mobile tr:last-child { border-bottom: none; }
+        .tarif-table-mobile tr:hover { background: rgba(212,175,55,0.04); }
+        .tarif-table-mobile td { padding: 15px 16px; vertical-align: middle; }
+        .tarif-table-mobile td:first-child {
+            font-size: 14px; color: #e0dbd0; font-weight: 500; line-height: 1.3;
+        }
+        .tarif-table-mobile td:last-child {
+            text-align: right;
+            font-family: 'Playfair Display', serif;
+            font-size: 15px; color: #D4AF37; font-weight: 700; white-space: nowrap;
+            padding-left: 8px;
+        }
+        .tarif-table-mobile .row-featured td:first-child { color: #D4AF37; }
+        .tarif-table-mobile .row-featured { background: rgba(212,175,55,0.05); }
+        .tarif-note { font-size: 11px; color: #555; display: block; margin-top: 3px; }
+    </style>
+</head>
+<body>
+
+    <!-- Menu mobile plein écran -->
+    <div id="mobile-menu">
+        <span class="menu-brand">ORAA BEAUTY STUDIO</span>
+        <a href="#accueil" class="menu-nav-link">Accueil</a>
+        <a href="#histoire" class="menu-nav-link">Mon Histoire</a>
+        <a href="#tarifs" class="menu-nav-link">Tarifs</a>
+        <a href="#portfolio" class="menu-nav-link">Portfolio</a>
+        <a href="#reservation" class="menu-cta-btn">Réserver</a>
+        <span class="menu-deco"></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex justify-between items-center px-6 md:px-8 py-5 sticky top-0 z-50">
+        <div class="text-xl md:text-2xl font-bold tracking-tighter text-white">ORAA <span class="text-gold">BEAUTY</span></div>
+
+        <!-- Desktop -->
+        <div class="hidden md:flex space-x-8 font-medium uppercase text-xs tracking-widest text-gray-400">
+            <a href="#accueil" class="hover:text-gold transition">Accueil</a>
+            <a href="#histoire" class="hover:text-gold transition">Mon Histoire</a>
+            <a href="#portfolio" class="hover:text-gold transition">Tarifs</a>
+            <a href="#tarifs" class="hover:text-gold transition">Tarifs</a>
+            <a href="#contact" class="hover:text-gold transition">Contact</a>
+        </div>
+        <a href="#reservation" class="hidden md:block border border-gold text-gold px-6 py-2 text-sm rounded-full hover:bg-gold hover:text-black transition">Réserver</a>
+
+        <!-- Hamburger -->
+        <button class="hamburger md:hidden relative z-50" id="hamburger-btn" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <section id="accueil" class="relative h-[80vh] flex items-center justify-center text-center text-white hero-image">
+        <div class="max-w-3xl px-4">
+            <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-semibold">Abidjan · Côte d'Ivoire</p>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">L'Art de sublimer <br>votre éclat.</h1>
+            <div class="gold-divider my-6"></div>
+            <p class="text-lg md:text-xl mb-8 font-light text-gray-300">Maquillage professionnel à Abidjan par Sefora Diby.</p>
+            <a href="#tarifs" class="btn-gradient px-10 py-4 rounded-full font-semibold transition inline-block">Découvrir mes services</a>
+        </div>
+    </section>
+
+    <!-- Histoire -->
+    <section id="histoire" class="py-20 px-8 bg-dark-soft">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="IMG_5663.JPG.jpeg" alt="Sefora Diby" class="rounded-2xl shadow-2xl border border-gray-800">
+            </div>
+            <div class="md:w-1/2">
+                <p class="text-gold text-xs tracking-[0.3em] uppercase mb-3 font-semibold">Fondatrice</p>
+                <h2 class="text-4xl font-bold mb-2 italic text-white">Sefora Diby</h2>
+                <div class="gold-divider mb-6" style="margin-left:0; background: linear-gradient(90deg, #D4AF37, transparent);"></div>
+                <h3 class="text-sm text-gold mb-4 font-semibold uppercase tracking-widest">Oraa Beauty Studio</h3>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    Depuis 2021, Sefora Diby transforme sa passion pour la beauté en un art précis au cœur d'Abidjan. Ce qui a commencé comme une fascination pour les pinceaux est devenu <strong class="text-white">Oraa Beauty Studio</strong>, un sanctuaire où chaque visage est traité comme une toile unique.
+                </p>
+                <p class="text-gray-400 leading-relaxed">
+                    Spécialisée dans les mises en beauté événementielles et nuptiales, Sefora met un point d'honneur à révéler la version la plus radieuse de vous-même, pour vos moments les plus précieux.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox-overlay">
+        <span id="lightbox-counter"></span>
+        <button id="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+        <button id="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+        <div id="lightbox-container">
+            <button id="lightbox-close"><i class="fas fa-times"></i></button>
+            <img id="lightbox-img" src="" alt="">
+            <div id="lightbox-caption">
+                <div class="lb-category" id="lb-category"></div>
+                <div class="lb-title" id="lb-title"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="py-24 px-8 overflow-hidden" style="background-color: #0a0a0a;">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-semibold">Mes Réalisations</p>
+                <h2 class="text-4xl font-bold mb-4 text-white">Mon Portfolio</h2>
+                <div class="gold-divider mb-10"></div>
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="portfolio-filter-btn active px-8 py-2 rounded-full border text-sm font-medium" data-filter="all">Tout</button>
+                    <button class="portfolio-filter-btn px-8 py-2 rounded-full border text-sm font-medium" data-filter="mariage">Mariage</button>
+                    <button class="portfolio-filter-btn px-8 py-2 rounded-full border text-sm font-medium" data-filter="soiree">Soirée</button>
+                    <button class="portfolio-filter-btn px-8 py-2 rounded-full border text-sm font-medium" data-filter="shooting">Shooting</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl aspect-[4/5] reveal" data-category="mariage" data-img="51e68bf1-3a05-4e4b-a0ce-e06c88127e58.jpg" data-title="Éclat Nuptial" data-category-label="Mariage">
+                    <img src="51e68bf1-3a05-4e4b-a0ce-e06c88127e58.jpg" alt="Mariage Civil" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <div class="portfolio-overlay opacity-0 absolute inset-0 flex flex-col justify-end p-8 text-white">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Mariage</span>
+                        <h4 class="text-2xl font-bold mb-2">Éclat Nuptial</h4>
+                        <p class="text-sm text-gray-300">Un teint parfait pour le plus beau jour de sa vie.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl aspect-[4/5] reveal" data-category="soiree" data-img="2de7b217-4847-4042-a885-9d8cca005123.jpg" data-title="Glamour Intense" data-category-label="Soirée">
+                    <img src="2de7b217-4847-4042-a885-9d8cca005123.jpg" alt="Maquillage Soirée" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <div class="portfolio-overlay opacity-0 absolute inset-0 flex flex-col justify-end p-8 text-white">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Soirée</span>
+                        <h4 class="text-2xl font-bold mb-2">Glamour Intense</h4>
+                        <p class="text-sm text-gray-300">Regard charbonneux et lèvres audacieuses.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl aspect-[4/5] reveal" data-category="shooting" data-img="3b18f091-9f1e-4de2-912d-80db21816382.jpg" data-title="Éditorial Mode" data-category-label="Shooting">
+                    <img src="3b18f091-9f1e-4de2-912d-80db21816382.jpg" alt="Shooting Photo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <div class="portfolio-overlay opacity-0 absolute inset-0 flex flex-col justify-end p-8 text-white">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Shooting</span>
+                        <h4 class="text-2xl font-bold mb-2">Éditorial Mode</h4>
+                        <p class="text-sm text-gray-300">Précision et créativité pour l'objectif.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl aspect-[4/5] reveal" data-category="mariage" data-img="modèle_shooting.png" data-title="Douceur Traditionnelle" data-category-label="Mariage">
+                    <img src="modèle_shooting.png" alt="Mariage Traditionnel" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <div class="portfolio-overlay opacity-0 absolute inset-0 flex flex-col justify-end p-8 text-white">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Mariage</span>
+                        <h4 class="text-2xl font-bold mb-2">Douceur Traditionnelle</h4>
+                        <p class="text-sm text-gray-300">Sublimer les traits avec élégance.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl aspect-[4/5] reveal" data-category="soiree" data-img="9d0d8e69-3a36-4ea1-b6a1-ceb703fefed8.jpg" data-title="Éclat de Fête" data-category-label="Soirée">
+                    <img src="9d0d8e69-3a36-4ea1-b6a1-ceb703fefed8.jpg" alt="Anniversaire" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <div class="portfolio-overlay opacity-0 absolute inset-0 flex flex-col justify-end p-8 text-white">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Soirée</span>
+                        <h4 class="text-2xl font-bold mb-2">Éclat de Fête</h4>
+                        <p class="text-sm text-gray-300">Pour briller toute la nuit.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl aspect-[4/5] reveal" data-category="shooting" data-img="a14a7f8f-9471-45f0-af57-25a5197fb7fe.jpg" data-title="Art Conceptuel" data-category-label="Shooting">
+                    <img src="a14a7f8f-9471-45f0-af57-25a5197fb7fe.jpg" alt="Maquillage Artistique" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                    <div class="portfolio-overlay opacity-0 absolute inset-0 flex flex-col justify-end p-8 text-white">
+                        <span class="text-gold text-xs uppercase tracking-widest mb-2">Shooting</span>
+                        <h4 class="text-2xl font-bold mb-2">Art Conceptuel</h4>
+                        <p class="text-sm text-gray-300">L'expression de l'art à travers le maquillage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section id="tarifs" class="py-20 px-4 md:px-8 bg-dark-soft">
+        <div class="max-w-6xl mx-auto text-center mb-16">
+            <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-semibold">Prestations</p>
+            <h2 class="text-4xl font-bold mb-4 text-white">Grille Tarifaire ✨</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <!-- DESKTOP : cartes -->
+        <div class="tarif-grid-desktop grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <div class="price-card p-6 rounded-xl">
+                <h4 class="font-bold text-lg text-white">Maquillage de jour</h4>
+                <p class="text-gold font-bold text-2xl mt-2">25 000 FCFA</p>
+            </div>
+            <div class="price-card p-6 rounded-xl" style="border-color: #D4AF37;">
+                <h4 class="font-bold text-lg text-gold">Soirée / Anniversaire</h4>
+                <p class="text-white font-bold text-2xl mt-2">30 000 FCFA</p>
+            </div>
+            <div class="price-card p-6 rounded-xl">
+                <h4 class="font-bold text-lg text-white">Shooting</h4>
+                <p class="text-gold font-bold text-2xl mt-2">À partir de 30k</p>
+            </div>
+            <div class="price-card p-6 rounded-xl" style="background: linear-gradient(135deg, #1a1400, #111); border-color: #D4AF37;">
+                <h4 class="font-bold text-lg text-gold">Mariage Civil</h4>
+                <p class="text-white font-bold text-2xl mt-2">85 000 FCFA</p>
+            </div>
+            <div class="price-card p-6 rounded-xl">
+                <h4 class="font-bold text-lg text-white">Mariage Mosquée / Dote</h4>
+                <p class="text-gold font-bold text-2xl mt-2">75 000 FCFA</p>
+            </div>
+            <div class="price-card p-6 rounded-xl">
+                <h4 class="font-bold text-lg text-white">Maquillage de danse</h4>
+                <p class="text-gold font-bold text-2xl mt-2">80 000 FCFA</p>
+            </div>
+            <div class="price-card p-6 rounded-xl">
+                <h4 class="font-bold text-lg text-white">Filles d'honneur</h4>
+                <p class="text-gold font-bold text-2xl mt-2">25 000 FCFA</p>
+                <p class="text-xs text-gray-500 italic mt-1">(20k à partir de 5 pers.)</p>
+            </div>
+            <div class="price-card p-6 rounded-xl">
+                <h4 class="font-bold text-lg text-white">Dame de compagnie</h4>
+                <p class="text-gold font-bold text-2xl mt-2">35 000 FCFA</p>
+            </div>
+            <div class="price-card p-6 rounded-xl">
+                <h4 class="font-bold text-lg text-white">Sortie de bébé</h4>
+                <p class="text-gold font-bold text-2xl mt-2">70 000 FCFA</p>
+            </div>
+            <div class="price-card p-6 rounded-xl" style="background: linear-gradient(135deg, #1a1400, #0d0d0d); border-color: #D4AF37;">
+                <h4 class="font-bold text-lg italic text-gold">Journée complète Mariage</h4>
+                <p class="text-white font-bold text-2xl mt-2">150 000 FCFA</p>
+            </div>
+            <div class="price-card p-6 rounded-xl">
+                <h4 class="font-bold text-lg italic text-white">Demi-journée</h4>
+                <p class="text-gold font-bold text-2xl mt-2">110 000 FCFA</p>
+            </div>
+        </div>
+
+        <!-- MOBILE : tableau épuré -->
+        <div class="tarif-table-mobile max-w-sm mx-auto" style="background: #111111; border: 1px solid #2a2a2a; border-radius: 16px; overflow: hidden;">
+            <table>
+                <tbody>
+                    <tr><td>Maquillage de jour</td><td>25 000 FCFA</td></tr>
+                    <tr><td>Soirée / Anniversaire</td><td>30 000 FCFA</td></tr>
+                    <tr><td>Shooting</td><td>dès 30 000 FCFA</td></tr>
+                    <tr class="row-featured"><td>Mariage Civil</td><td>85 000 FCFA</td></tr>
+                    <tr><td>Mariage Mosquée / Dote</td><td>75 000 FCFA</td></tr>
+                    <tr><td>Maquillage de danse</td><td>80 000 FCFA</td></tr>
+                    <tr><td>Filles d'honneur <span class="tarif-note">20k / pers. dès 5 pers.</span></td><td>25 000 FCFA</td></tr>
+                    <tr><td>Dame de compagnie</td><td>35 000 FCFA</td></tr>
+                    <tr><td>Sortie de bébé</td><td>70 000 FCFA</td></tr>
+                    <tr class="row-featured"><td>Journée complète Mariage</td><td>150 000 FCFA</td></tr>
+                    <tr><td>Demi-journée</td><td>110 000 FCFA</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="max-w-4xl mx-auto mt-14 p-6 md:p-8 rounded-r-xl" style="background-color: #0d0d0d; border-left: 3px solid #D4AF37;">
+            <h3 class="text-lg md:text-xl font-bold mb-4 uppercase tracking-wider italic text-white">📌 Conditions de Réservation</h3>
+            <ul class="space-y-3 text-gray-400 text-sm md:text-base">
+                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-gold mt-1 flex-shrink-0"></i><span>Une <strong class="text-white">avance non remboursable</strong> est requise pour toute réservation.</span></li>
+                <li class="flex items-start gap-3"><i class="fas fa-wallet text-gold mt-1 flex-shrink-0"></i><span>Paiements : <strong class="text-white">Orange Money, Moov Money ou Wave</strong>.</span></li>
+                <li class="flex items-start gap-3"><i class="fas fa-car text-gold mt-1 flex-shrink-0"></i><span>Les <strong class="text-white">frais de déplacement</strong> sont à la charge du client.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Formulaire -->
+    <section id="reservation" class="py-20 px-4 md:px-8" style="background-color: #080808;">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-semibold">Prise de rendez-vous</p>
+                <h2 class="text-4xl font-bold mb-4 text-white">Réservez votre créneau 📅</h2>
+                <div class="gold-divider mb-4"></div>
+                <p class="text-gray-500">Remplissez le formulaire et je vous recontacte sous 24h</p>
+            </div>
+            <form class="p-6 md:p-12 rounded-2xl" style="background-color: #111111; border: 1px solid #2a2a2a;" method="POST" action="https://api.web3forms.com/submit">
+                <input type="hidden" name="access_key" value="de9a9fb6-f4d6-4ce3-b7d9-4e68483bcf0f">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Nom complet *</label>
+                        <input type="text" required class="w-full px-4 py-3 border rounded-lg transition" placeholder="Votre nom" name="name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Téléphone *</label>
+                        <input type="tel" required class="w-full px-4 py-3 border rounded-lg transition" placeholder="+225 XX XX XX XX" name="phone">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Type de prestation *</label>
+                        <select required class="w-full px-4 py-3 border rounded-lg transition" name="prestation">
+                            <option value="">Sélectionnez...</option>
+                            <option value="jour">Maquillage de jour (25 000 FCFA)</option>
+                            <option value="soiree">Soirée / Anniversaire (30 000 FCFA)</option>
+                            <option value="shooting">Shooting (à partir de 30k)</option>
+                            <option value="civil">Mariage Civil (85 000 FCFA)</option>
+                            <option value="mosquee">Mariage Mosquée/Dote (75 000 FCFA)</option>
+                            <option value="danse">Maquillage de danse (80 000 FCFA)</option>
+                            <option value="honneur">Filles d'honneur (25 000 FCFA)</option>
+                            <option value="compagnie">Dame de compagnie (35 000 FCFA)</option>
+                            <option value="bebe">Sortie de bébé (70 000 FCFA)</option>
+                            <option value="journee">Journée complète mariage (150 000 FCFA)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Date souhaitée *</label>
+                        <input type="date" required class="w-full px-4 py-3 border rounded-lg transition" name="date">
+                    </div>
+                  
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold mb-2">Message / Détails supplémentaires</label>
+                        <textarea rows="4" class="w-full px-4 py-3 border rounded-lg transition resize-none" placeholder="Décrivez votre événement, vos envies..." name="message"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="w-full mt-8 btn-gradient py-4 rounded-full font-semibold transition flex items-center justify-center gap-2">
+                    <i class="fas fa-paper-plane"></i> Envoyer ma demande
+                </button>
+                <input type="hidden" name="email" value="oraabeautystudio@gmail.com">
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 px-4 md:px-8 bg-dark-soft">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-semibold">Questions Fréquentes</p>
+                <h2 class="text-4xl font-bold mb-4 text-white">FAQ ❓</h2>
+                <div class="gold-divider"></div>
+            </div>
+            <div class="space-y-4">
+                <div class="faq-item border rounded-xl overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold transition">
+                        <span>Combien de temps dure une séance de maquillage ?</span>
+                        <i class="fas fa-plus text-gold flex-shrink-0 ml-4 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6"><p>Une séance dure en moyenne <strong class="text-white">45 minutes à 1h30</strong> selon le type de prestation. Pour un maquillage de mariée complet, prévoyez environ 1h30 à 2h.</p></div>
+                </div>
+                <div class="faq-item border rounded-xl overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold transition">
+                        <span>Proposez-vous un essai maquillage avant le mariage ?</span>
+                        <i class="fas fa-plus text-gold flex-shrink-0 ml-4 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6"><p>Oui ! L'essai maquillage est fortement recommandé pour les mariées. Il permet de définir ensemble le look parfait pour le jour J.</p></div>
+                </div>
+                <div class="faq-item border rounded-xl overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold transition">
+                        <span>Vous déplacez-vous à domicile ?</span>
+                        <i class="fas fa-plus text-gold flex-shrink-0 ml-4 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6"><p>Absolument ! Je me déplace sur tout Abidjan et ses environs. Les frais de déplacement sont à la charge du client.</p></div>
+                </div>
+                <div class="faq-item border rounded-xl overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold transition">
+                        <span>Quels produits utilisez-vous ?</span>
+                        <i class="fas fa-plus text-gold flex-shrink-0 ml-4 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6"><p>J'utilise exclusivement des produits professionnels haut de gamme : MAC, Fenty Beauty, NARS, et d'autres marques de qualité adaptées à tous les types de peau.</p></div>
+                </div>
+                <div class="faq-item border rounded-xl overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold transition">
+                        <span>Quel est le délai de réservation recommandé ?</span>
+                        <i class="fas fa-plus text-gold flex-shrink-0 ml-4 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6"><p>Pour un mariage, je recommande de réserver <strong class="text-white">2 à 3 mois à l'avance</strong>. Pour les autres prestations, 1 à 2 semaines suffisent.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="py-16 px-8 text-center">
+        <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-semibold">Contact</p>
+        <h2 class="text-3xl font-bold mb-4 italic text-white">Prête à rayonner ?</h2>
+        <div class="gold-divider mb-8"></div>
+        <p class="mb-8 text-gray-500">Prenez rendez-vous dès aujourd'hui pour une expérience beauté unique.</p>
+        <div class="flex flex-col md:flex-row justify-center items-center gap-8 mb-12">
+            <a href="tel:+2250777975096" class="flex items-center gap-3 text-xl hover:text-gold transition text-gray-300">
+                <i class="fas fa-phone-alt p-4 rounded-full" style="background: rgba(212,175,55,0.1); color: #D4AF37;"></i>
+                +225 07 77 975 096
+            </a>
+            <div class="flex items-center gap-3 text-xl text-gray-300">
+                <i class="fas fa-map-marker-alt p-4 rounded-full" style="background: rgba(212,175,55,0.1); color: #D4AF37;"></i>
+                Abidjan, Côte d'Ivoire
+            </div>
+        </div>
+        <div class="flex justify-center space-x-6 mb-12 text-2xl">
+            <a href="https://www.instagram.com/ora_artistry?igsh=Z210ODF4MWg1Mzlx" target="_blank" class="hover:text-gold transition text-gray-500"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/1Am4uLbwgf/?mibextid=wwXIfr" target="_blank" class="hover:text-gold transition text-gray-500"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/2250777975096" target="_blank" class="text-gray-500" style="transition: color 0.3s;" onmouseover="this.style.color='#25D366'" onmouseout="this.style.color='#6b7280'"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com/@ora.artistry?_r=1&_t=ZS-95QLHSNkmCe" target="_blank" class="hover:text-gold transition text-gray-500"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <div class="gold-divider mb-6"></div>
+        <p class="text-gray-700 text-sm tracking-widest uppercase">&copy; 2024 Oraa Beauty Studio — Sefora Diby</p>
+    </footer>
+
+    <!-- Bouton WhatsApp Flottant -->
+    <a href="https://wa.me/2250777975096?text=Bonjour%20Sefora%20!%20Je%20souhaite%20prendre%20rendez-vous."
+       target="_blank"
+       class="fixed bottom-6 right-6 z-50 whatsapp-btn rounded-full shadow-lg animate-bounce"
+       style="box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: background 0.3s, transform 0.3s;">
+        <i class="fab fa-whatsapp" style="font-size: 28px;"></i>
+    </a>
+
+<script>
+    /* ── HAMBURGER ── */
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function toggleMenu(open) {
+        hamburgerBtn.classList.toggle('open', open);
+        mobileMenu.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+    }
+    hamburgerBtn.addEventListener('click', () => toggleMenu(!mobileMenu.classList.contains('open')));
+    document.querySelectorAll('.menu-nav-link, .menu-cta-btn').forEach(l => l.addEventListener('click', () => toggleMenu(false)));
+
+    /* ── PORTFOLIO FILTER ── */
+    document.querySelectorAll('.portfolio-filter-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            document.querySelectorAll('.portfolio-filter-btn').forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+            const f = button.getAttribute('data-filter');
+            document.querySelectorAll('.portfolio-item').forEach(item => {
+                if (f === 'all' || item.getAttribute('data-category') === f) {
+                    item.classList.remove('hidden-item');
+                    setTimeout(() => { item.style.display = 'block'; item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
+                } else {
+                    item.style.opacity = '0'; item.style.transform = 'scale(0.8)';
+                    setTimeout(() => { item.classList.add('hidden-item'); item.style.display = 'none'; }, 400);
+                }
+            });
+        });
+    });
+
+    /* ── SCROLL REVEAL ── */
+    function reveal() {
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 150) el.classList.add('active');
+        });
+    }
+    window.addEventListener('scroll', reveal);
+    reveal();
+
+    /* ── FAQ ── */
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.nextElementSibling.classList.toggle('hidden');
+            btn.querySelector('i').classList.toggle('rotate-45');
+        });
+    });
+
+    /* ── LIGHTBOX ── */
+    const overlay = document.getElementById('lightbox-overlay');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCat = document.getElementById('lb-category');
+    const lbTit = document.getElementById('lb-title');
+    const lbCnt = document.getElementById('lightbox-counter');
+    let ci = 0, vi = [];
+
+    function getVI() { return Array.from(document.querySelectorAll('.portfolio-item')).filter(i => i.style.display !== 'none' && !i.classList.contains('hidden-item')); }
+    function openLB(idx) { vi = getVI(); ci = idx; updateLB(); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeLB() { overlay.classList.remove('active'); document.body.style.overflow = ''; }
+    function updateLB() {
+        const item = vi[ci]; if (!item) return;
+        lbImg.style.opacity = '0'; lbImg.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            lbImg.src = item.getAttribute('data-img');
+            lbCat.textContent = item.getAttribute('data-category-label');
+            lbTit.textContent = item.getAttribute('data-title');
+            lbCnt.textContent = (ci + 1) + ' / ' + vi.length;
+            lbImg.onload = () => { lbImg.style.transition = 'opacity 0.3s, transform 0.3s'; lbImg.style.opacity = '1'; lbImg.style.transform = 'scale(1)'; };
+        }, 150);
+    }
+    function nav(d) { ci = (ci + d + vi.length) % vi.length; updateLB(); }
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+        item.addEventListener('click', () => { vi = getVI(); const idx = vi.indexOf(item); if (idx !== -1) openLB(idx); });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', closeLB);
+    document.getElementById('lightbox-prev').addEventListener('click', () => nav(-1));
+    document.getElementById('lightbox-next').addEventListener('click', () => nav(1));
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeLB(); });
+    document.addEventListener('keydown', e => {
+        if (!overlay.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLB();
+        if (e.key === 'ArrowLeft') nav(-1);
+        if (e.key === 'ArrowRight') nav(1);
+    });
+</script>
+</body>
+</html>
